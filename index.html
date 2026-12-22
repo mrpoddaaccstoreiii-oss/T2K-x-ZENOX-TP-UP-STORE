@@ -257,6 +257,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
     }
     if(menuButton && menu){
       menuButton.type='button';
+      menuButton.onclick=null; // replace legacy toggle handler to prevent double-toggle
       menuButton.setAttribute('aria-expanded','false');
       menuButton.addEventListener('click',function(){
         const opened=menu.classList.toggle('open');
