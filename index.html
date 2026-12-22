@@ -151,6 +151,34 @@ body.light .pay{background:linear-gradient(135deg,#fff,#e5f6fc);color:#16445b}
 /* Keep selectable package cards visible even while their section was initially hidden */
 .package-card,.package-card.reveal{opacity:1!important;transform:none!important;visibility:visible!important}
 .package-card img{display:block}
+/* Membership image slots: full-cover fit with a clean white frame */
+#memberships .package-card{
+  background:linear-gradient(155deg,#ffffff 0%,#f1faff 62%,#dff5ff 100%);
+  color:#082238;
+  border:2px solid #ffffff;
+  box-shadow:0 8px 24px rgba(0,190,255,.13),inset 0 0 0 1px #c8eafa;
+}
+#memberships .package-card img{
+  display:block;
+  width:calc(100% - 16px);
+  height:170px;
+  margin:8px auto 0;
+  padding:0;
+  object-fit:cover;
+  object-position:center;
+  background:#ffffff;
+  border:3px solid #ffffff;
+  border-radius:10px;
+  box-shadow:0 3px 12px rgba(7,54,82,.12);
+}
+#memberships .package-card .body{padding:14px}
+#memberships .package-card h3{color:#082238}
+#memberships .package-card .price{color:#087fb5}
+#memberships .package-card .select{
+  color:#07334b;
+  background:linear-gradient(110deg,#ffffff,#d9f4ff);
+  border:1px solid #65c9ed;
+}
 /* Hard-disable any legacy intro/loading overlay */
 #loader,.loader,.loading-screen,.loading-overlay,[id*="loader"],[class*="loading-screen"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .page-hidden{display:none!important}
