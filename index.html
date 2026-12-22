@@ -148,6 +148,9 @@ body.light .pay{background:linear-gradient(135deg,#fff,#e5f6fc);color:#16445b}
 
 .ui-icon{width:17px;height:17px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.menu .ui-icon{width:18px;height:18px}.features span{display:inline-flex;align-items:center;gap:8px}.cta .ui-icon,.wa .ui-icon{width:15px;height:15px;margin-left:5px}
 
+/* Keep selectable package cards visible even while their section was initially hidden */
+.package-card,.package-card.reveal{opacity:1!important;transform:none!important;visibility:visible!important}
+.package-card img{display:block}
 /* Hard-disable any legacy intro/loading overlay */
 #loader,.loader,.loading-screen,.loading-overlay,[id*="loader"],[class*="loading-screen"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .page-hidden{display:none!important}
@@ -167,7 +170,7 @@ body.light .pay{background:linear-gradient(135deg,#fff,#e5f6fc);color:#16445b}
 const diamonds=[['Diamonds 25',130],['Diamonds 100',390],['Diamonds 310',1150],['Diamonds 520',1750],['Diamonds 1,060',3550],['Diamonds 2,180',7300],['Diamonds 5,600',18500],['Diamonds 11,500',34500]];
 const memberships=[['Weekly Lite Membership',140,'weekly-lite.png'],['Weekly Membership',790,'weekly.png'],['Monthly Membership',3600,'monthly.png']];
 let chosen=null;const cash=n=>'LKR. '+n.toLocaleString('en-US');
-function makeCard(x,img){return '<article class="card"><img src="images/'+img+'" alt="'+x[0]+'"><div class="body"><h3>'+x[0]+'</h3><div class="price">'+cash(x[1])+'</div><button class="select" data-name="'+x[0]+'" data-price="'+x[1]+'">SELECT PACKAGE</button></div></article>'}
+function makeCard(x,img){return '<article class="card package-card"><img src="images/'+img+'" alt="'+x[0]+'"><div class="body"><h3>'+x[0]+'</h3><div class="price">'+cash(x[1])+'</div><button class="select" data-name="'+x[0]+'" data-price="'+x[1]+'">SELECT PACKAGE</button></div></article>'}
 document.getElementById('diamonds').innerHTML=diamonds.map(x=>makeCard(x,'diamond-package.png')).join('');
 document.getElementById('memberships').innerHTML=memberships.map(x=>makeCard(x,x[2])).join('');
 document.addEventListener('click',e=>{let b=e.target.closest('.select');if(b){chosen={name:b.dataset.name,price:+b.dataset.price};document.getElementById('selected').value=chosen.name+' — '+cash(chosen.price)}});
