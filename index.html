@@ -207,6 +207,17 @@ body.light .pay{background:linear-gradient(135deg,#fff,#e5f6fc);color:#16445b}
   background:linear-gradient(110deg,#ffffff,#d9f4ff);
   border:1px solid #65c9ed;
 }
+/* Selected package state and per-card quantity controls */
+.package-card{position:relative}
+.package-card.is-selected{border:2px solid #00a9e8!important;box-shadow:0 0 0 2px rgba(0,169,232,.18),0 10px 28px rgba(0,160,230,.22)!important}
+.package-card.is-selected:after{content:"✓";position:absolute;top:12px;right:12px;width:27px;height:27px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#00d5ff,#0878e8);color:#fff;font:800 17px/1 Rajdhani,sans-serif;border:2px solid #fff;box-shadow:0 2px 9px rgba(0,91,160,.3);z-index:2}
+.package-card .select.is-selected{background:linear-gradient(110deg,#087fbd,#0759a8)!important;border:1px solid #0870b5!important;color:#fff!important;box-shadow:0 3px 12px rgba(0,111,190,.25)}
+.package-card .quantity-control{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:9px 11px;border:1px solid #8bd8f4;border-radius:10px;background:linear-gradient(110deg,#eafaff,#d8f3ff);color:#07334b}
+.package-card .quantity-label{font:700 12px Rajdhani,sans-serif;letter-spacing:.3px}
+.package-card .quantity-actions{display:flex;align-items:center;gap:10px}
+.package-card .quantity-btn{width:31px;height:31px;min-height:31px;padding:0;border:1px solid #58bde5;border-radius:8px;background:#fff;color:#075477;font:800 20px/1 Rajdhani,sans-serif;display:flex;align-items:center;justify-content:center}
+.package-card .quantity-value{min-width:18px;text-align:center;font:800 16px Orbitron,sans-serif;color:#07334b}
+@media(max-width:600px){.package-card .quantity-control{padding:7px 8px;gap:5px}.package-card .quantity-label{font-size:11px}.package-card .quantity-actions{gap:7px}.package-card .quantity-btn{width:29px;height:29px;min-height:29px}}
 /* Hard-disable any legacy intro/loading overlay */
 #loader,.loader,.loading-screen,.loading-overlay,[id*="loader"],[class*="loading-screen"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .page-hidden{display:none!important}
@@ -239,11 +250,54 @@ header{position:fixed;top:0;left:0;right:0;width:100%;z-index:1000}
 const diamonds=[['Diamonds 25',130],['Diamonds 100',390],['Diamonds 310',1150],['Diamonds 520',1750],['Diamonds 1,060',3550],['Diamonds 2,180',7300],['Diamonds 5,600',18500],['Diamonds 11,500',34500]];
 const memberships=[['Weekly Lite Membership',140,'weekly-lite.png'],['Weekly Membership',790,'weekly.png'],['Monthly Membership',3600,'monthly.png']];
 let chosen=null;const cash=n=>'LKR. '+n.toLocaleString('en-US');
-function makeCard(x,img){return '<article class="card package-card"><img src="images/'+img+'" alt="'+x[0]+'"><div class="body"><h3>'+x[0]+'</h3><div class="price">'+cash(x[1])+'</div><button class="select" data-name="'+x[0]+'" data-price="'+x[1]+'">SELECT PACKAGE</button></div></article>'}
-document.getElementById('diamonds').innerHTML=diamonds.map(x=>makeCard(x,'diamond-package.png')).join('');
-document.getElementById('memberships').innerHTML=memberships.map(x=>makeCard(x,x[2])).join('');
-document.addEventListener('click',e=>{let b=e.target.closest('.select');if(b){chosen={name:b.dataset.name,price:+b.dataset.price};document.getElementById('selected').value=chosen.name+' — '+cash(chosen.price)}});
-document.getElementById('place').onclick=()=>{if(!chosen){alert('Please select a package first.');return}let uid=document.getElementById('uid').value.trim();if(!uid){alert('Please enter your Free Fire Player ID.');return}let msg='Hello T2K x ZENOX TOP-UP STORE!%0A%0AOrder: '+encodeURIComponent(chosen.name)+'%0APrice: '+encodeURIComponent(cash(chosen.price))+'%0APlayer ID: '+encodeURIComponent(uid)+'%0AName: '+encodeURIComponent(document.getElementById('buyer').value||'Not provided')+'%0A%0APlease confirm my manual order and payment details. Thank you!';window.open('https://wa.me/'+document.getElementById('phone').value+'?text='+msg,'_blank')};
+function makeCard(x,img,type){return '<article class="card package-card"><img src="images/'+img+'" alt="'+x[0]+'"><div class="body"><h3>'+x[0]+'</h3><div class="price">'+cash(x[1])+'</div><button type="button" class="select" data-type="'+type+'" data-name="'+x[0]+'" data-price="'+x[1]+'">SELECT PACKAGE</button></div></article>'}
+document.getElementById('diamonds').innerHTML=diamonds.map(x=>makeCard(x,'diamond-package.png','Diamond Package')).join('');
+document.getElementById('memberships').innerHTML=memberships.map(x=>makeCard(x,x[2],'Membership')).join('');
+function syncChosenCard(){
+  document.querySelectorAll('.package-card').forEach(card=>{
+    card.classList.remove('is-selected');
+    const button=card.querySelector('.select');
+    button.classList.remove('is-selected');
+    button.textContent='SELECT PACKAGE';
+    card.querySelector('.quantity-control')?.remove();
+  });
+  if(!chosen)return;
+  const card=[...document.querySelectorAll('.package-card')].find(card=>{
+    const b=card.querySelector('.select');
+    return b.dataset.name===chosen.name&&b.dataset.type===chosen.type;
+  });
+  if(!card)return;
+  card.classList.add('is-selected');
+  const button=card.querySelector('.select');
+  button.classList.add('is-selected');
+  button.textContent='SELECTED ✓';
+  const controls=document.createElement('div');
+  controls.className='quantity-control';
+  controls.innerHTML='<span class="quantity-label">QUANTITY</span><div class="quantity-actions"><button type="button" class="quantity-btn" data-quantity="-1" aria-label="Decrease quantity">−</button><span class="quantity-value" aria-live="polite">'+chosen.quantity+'</span><button type="button" class="quantity-btn" data-quantity="1" aria-label="Increase quantity">+</button></div>';
+  button.insertAdjacentElement('afterend',controls);
+  document.getElementById('selected').value=chosen.name+' — '+cash(chosen.price)+' × '+chosen.quantity+' = '+cash(chosen.price*chosen.quantity);
+}
+document.addEventListener('click',e=>{
+  const quantityButton=e.target.closest('.quantity-btn');
+  if(quantityButton&&chosen){
+    chosen.quantity=Math.max(1,chosen.quantity+(+quantityButton.dataset.quantity));
+    syncChosenCard();
+    return;
+  }
+  const packageButton=e.target.closest('.select');
+  if(packageButton){
+    chosen={name:packageButton.dataset.name,price:+packageButton.dataset.price,type:packageButton.dataset.type,quantity:1};
+    syncChosenCard();
+  }
+});
+document.getElementById('place').onclick=()=>{
+  if(!chosen){alert('Please select a package first.');return}
+  const uid=document.getElementById('uid').value.trim();
+  if(!uid){alert('Please enter your Free Fire Player ID.');return}
+  const total=chosen.price*chosen.quantity;
+  const msg='Hello T2K x ZENOX TOP-UP STORE!\n\nOrder Type: '+chosen.type+'\nPackage: '+chosen.name+'\nQuantity: '+chosen.quantity+'\nUnit Price: '+cash(chosen.price)+'\nTotal: '+cash(total)+'\nPlayer ID: '+uid+'\nName: '+(document.getElementById('buyer').value.trim()||'Not provided')+'\n\nPlease confirm my manual order and payment details. Thank you!';
+  window.open('https://wa.me/'+document.getElementById('phone').value+'?text='+encodeURIComponent(msg),'_blank');
+};
 
 const pageSections=[...document.querySelectorAll('main > section')];
 const payRow=document.querySelector('main > .payrow');
