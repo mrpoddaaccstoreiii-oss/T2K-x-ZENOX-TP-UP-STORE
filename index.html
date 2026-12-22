@@ -142,6 +142,10 @@ body.light .pay{background:linear-gradient(135deg,#fff,#e5f6fc);color:#16445b}
 @media(prefers-reduced-motion:reduce){.cta,.select,.menu,.wa,.links a{transition:none}}
 
 
+
+/* Emergency safety: never let the intro overlay block the live store. */
+#loader{display:none!important}
+
 /* Animated intro + guaranteed loader failsafe */
 @keyframes introRing{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @keyframes introPulse{0%,100%{transform:scale(.94);filter:drop-shadow(0 0 8px rgba(0,200,255,.35))}50%{transform:scale(1.06);filter:drop-shadow(0 0 24px rgba(0,200,255,.9))}}
