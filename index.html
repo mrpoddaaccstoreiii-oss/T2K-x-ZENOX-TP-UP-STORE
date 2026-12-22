@@ -341,6 +341,7 @@ function updateFloatingCart(){
 }
   const dashboard=document.getElementById('selectionDashboard');
   dashboard.hidden=chosen.length===0;
+  updateFloatingCart();
   if(!chosen.length)return;
   const totalQuantity=chosen.reduce((sum,item)=>sum+item.quantity,0);
   const grandTotal=chosen.reduce((sum,item)=>sum+item.price*item.quantity,0);
@@ -348,7 +349,6 @@ function updateFloatingCart(){
   document.getElementById('selectionList').innerHTML=chosen.map(item=>'<div class="selection-item"><div><div class="selection-item-name">'+item.name+'</div><div class="selection-item-meta">'+item.type+' · '+item.quantity+' × '+cash(item.price)+'</div></div><div class="selection-item-total">'+cash(item.price*item.quantity)+'</div></div>').join('');
   document.getElementById('selectionQuantity').textContent=totalQuantity;
   document.getElementById('selectionTotal').textContent=cash(grandTotal);
-  updateFloatingCart();
 }
 syncChosenCards(); // Restore saved packages and quantities after a refresh.
 document.addEventListener('click',e=>{
