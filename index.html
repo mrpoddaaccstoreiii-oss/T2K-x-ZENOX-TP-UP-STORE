@@ -218,6 +218,10 @@ header,main,footer{position:relative;z-index:1}
 header{z-index:1000}
 @keyframes ambientHeat{0%{transform:translate3d(-.35%,.25%,0) scale(1);filter:blur(0)}50%{transform:translate3d(.3%,-.2%,0) scale(1.025);filter:blur(2px)}100%{transform:translate3d(-.15%,-.35%,0) scale(1.04);filter:blur(1px)}}
 @media(prefers-reduced-motion:reduce){#ambient-fire{display:none}body:after{animation:none}}
+
+/* Keep the top navigation fixed above the animated page layers */
+header{position:fixed;top:0;left:0;right:0;width:100%;z-index:1000}
+@media(max-width:600px){body{padding-top:62px}}
 </style></head><body>
 <canvas id="ambient-fire" aria-hidden="true"></canvas>
 
