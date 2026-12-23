@@ -507,7 +507,7 @@ function setTheme(mode){
  try{localStorage.setItem('t2k-theme',light?'light':'dark')}catch(error){}
 }
 let savedTheme='dark';
-try{savedTheme=localStorage.getItem('t2k-theme')||'dark'}catch(error){}
+try{savedTheme=localStorage.getItem('t2k-theme')||'light'}catch(error){}
 setTheme(savedTheme);
 if(themeSelect)themeSelect.onchange=e=>setTheme(e.target.value);
 if(themeToggle)themeToggle.onclick=()=>setTheme(document.body.classList.contains('light')?'dark':'light');
