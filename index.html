@@ -218,34 +218,6 @@ body.light .pay{background:linear-gradient(135deg,#fff,#e5f6fc);color:#16445b}
 .package-card .quantity-btn{width:31px;height:31px;min-height:31px;padding:0;border:1px solid #58bde5;border-radius:8px;background:#fff;color:#075477;font:800 20px/1 Rajdhani,sans-serif;display:flex;align-items:center;justify-content:center}
 .package-card .quantity-value{min-width:18px;text-align:center;font:800 16px Orbitron,sans-serif;color:#07334b}
 @media(max-width:600px){.package-card .quantity-control{padding:7px 8px;gap:5px}.package-card .quantity-label{font-size:11px}.package-card .quantity-actions{gap:7px}.package-card .quantity-btn{width:29px;height:29px;min-height:29px}}
-/* Floating cart: visible only on the Diamond Packages page */
-.floating-cart{position:fixed;right:20px;bottom:22px;z-index:950;display:none}
-body[data-page="packages"] .floating-cart{display:block}
-.floating-cart-trigger{width:58px;height:58px;min-height:58px;border:1px solid #d8e5ed;border-radius:50%;background:#fff;color:#087fb5;box-shadow:0 8px 26px rgba(0,0,0,.28),0 0 0 5px rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;position:relative;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-.floating-cart-trigger:hover{transform:translateY(-3px);background:#f1fbff;box-shadow:0 11px 30px rgba(0,0,0,.32),0 0 0 5px rgba(0,200,255,.16)}
-.floating-cart-trigger svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.floating-cart-badge{position:absolute;right:-4px;top:-5px;min-width:23px;height:23px;padding:0 6px;border-radius:20px;background:#ffcf42;color:#17202a;border:2px solid #071321;font:800 11px Orbitron,sans-serif;display:flex;align-items:center;justify-content:center}
-.floating-cart-panel{position:absolute;right:0;bottom:70px;width:min(350px,calc(100vw - 30px));max-height:min(65vh,490px);overflow:auto;padding:16px;border:1px solid rgba(0,200,255,.55);border-radius:16px;background:linear-gradient(145deg,#10263b,#061321);box-shadow:0 18px 55px rgba(0,0,0,.55),0 0 25px rgba(0,174,255,.15);color:#eaf8ff}
-.floating-cart-panel[hidden]{display:none!important}
-.floating-cart-panel:not([hidden]){opacity:0;transform:translateY(12px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .2s ease,transform .2s cubic-bezier(.2,.75,.25,1)}
-.floating-cart-panel.is-open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-.floating-cart-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.floating-cart-panel-head h3{margin:0;font:800 16px Orbitron,sans-serif}
-.floating-cart-close{width:34px;height:34px;min-height:34px;padding:0;border:1px solid rgba(0,200,255,.4);border-radius:9px;background:#0b3048;color:#8ceaff;font-size:22px;line-height:1}
-.floating-cart-empty{padding:18px 10px;text-align:center;color:#a8c7d8;font-size:14px}
-.floating-cart-items{display:grid;gap:8px}
-.floating-cart-item{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid rgba(119,205,235,.18);border-radius:9px;background:rgba(255,255,255,.04)}
-.floating-cart-item-name{font-weight:700;font-size:14px}
-.floating-cart-item-meta{margin-top:3px;color:#a6c9dc;font-size:12px}
-.floating-cart-item-price{white-space:nowrap;color:#72dcff;font:700 12px Orbitron,sans-serif}
-.floating-cart-total{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,200,255,.28);font-weight:700}
-.floating-cart-total strong{color:#72dcff;font:800 15px Orbitron,sans-serif}
-@media(max-width:600px){.floating-cart{right:14px;bottom:16px}.floating-cart-trigger{width:54px;height:54px;min-height:54px}.floating-cart-panel{bottom:64px;max-height:60vh}}
-body.light .floating-cart-panel{background:linear-gradient(145deg,#fff,#e8f7fc);color:#102638;border-color:#75cbe8}
-body.light .floating-cart-item{background:#f2fbff;border-color:#c5e5f2}
-body.light .floating-cart-item-name{color:#102638}
-body.light .floating-cart-item-meta{color:#526b7c}
-body.light .floating-cart-close{background:#e3f5fc;color:#075477}
 /* Multi-package selection dashboard */
 .selection-dashboard{margin:24px 0 18px;padding:20px;border:1px solid rgba(0,190,255,.42);border-radius:16px;background:linear-gradient(145deg,#0d2134,#071321);box-shadow:0 10px 30px rgba(0,0,0,.2),0 0 22px rgba(0,174,255,.08);color:#eaf8ff}
 .selection-dashboard[hidden]{display:none!important}
@@ -344,7 +316,6 @@ function updateFloatingCart(){
 }
   const dashboard=document.getElementById('selectionDashboard');
   dashboard.hidden=chosen.length===0;
-  updateFloatingCart();
   if(!chosen.length)return;
   const totalQuantity=chosen.reduce((sum,item)=>sum+item.quantity,0);
   const grandTotal=chosen.reduce((sum,item)=>sum+item.price*item.quantity,0);
@@ -566,46 +537,6 @@ document.getElementById('year').textContent=new Date().getFullYear();
  window.addEventListener('resize',resize,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else{last=0;raf=requestAnimationFrame(draw);}});
  resize();raf=requestAnimationFrame(draw);
-})();
-</script>
-<div class="floating-cart" id="floatingCart">
-  <div class="floating-cart-panel" id="floatingCartPanel" hidden aria-label="Shopping cart">
-    <div class="floating-cart-panel-head"><h3>YOUR CART</h3><button type="button" class="floating-cart-close" id="floatingCartClose" aria-label="Close cart">×</button></div>
-    <div id="floatingCartItems" class="floating-cart-items"></div>
-    <div class="floating-cart-empty" id="floatingCartEmpty">Your cart is empty. Select a package to add it here.</div>
-    <div class="floating-cart-total" id="floatingCartTotal" hidden><span>GRAND TOTAL</span><strong id="floatingCartAmount">LKR. 0</strong></div>
-  </div>
-  <button type="button" class="floating-cart-trigger" id="floatingCartToggle" aria-label="Open shopping cart" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2l2.4 12.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L22 7H5.3"/><path d="M8 10h12M9.5 13h9"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
-    <span class="floating-cart-badge" id="floatingCartBadge">0</span>
-  </button>
-</div>
-<script>
-/* Floating cart controls */
-(function(){
-  const toggle=document.getElementById('floatingCartToggle');
-  const panel=document.getElementById('floatingCartPanel');
-  const close=document.getElementById('floatingCartClose');
-  if(!toggle||!panel||!close)return;
-  let closeTimer;
-  function setOpen(open){
-    clearTimeout(closeTimer);
-    if(open){
-      panel.hidden=false;
-      requestAnimationFrame(()=>panel.classList.add('is-open'));
-    }else{
-      panel.classList.remove('is-open');
-      closeTimer=setTimeout(()=>{if(!panel.classList.contains('is-open'))panel.hidden=true},210);
-    }
-    toggle.setAttribute('aria-expanded',open?'true':'false');
-    toggle.setAttribute('aria-label',open?'Close shopping cart':'Open shopping cart');
-  }
-  toggle.addEventListener('click',()=>setOpen(panel.hidden));
-  close.addEventListener('click',()=>setOpen(false));
-  document.addEventListener('keydown',event=>{if(event.key==='Escape')setOpen(false)});
-  document.addEventListener('click',event=>{
-    if(!panel.hidden&&!event.target.closest('#floatingCart'))setOpen(false);
-  });
 })();
 </script>
 </body></html>
