@@ -511,10 +511,10 @@ function setTheme(mode){
   themeToggle.setAttribute('title',light?'Switch to dark mode':'Switch to light mode');
  }
  document.querySelector('meta[name="theme-color"]').content=light?'#eef6fb':'#050b14';
- try{localStorage.setItem('t2k-theme',light?'light':'dark')}catch(error){}
+ try{localStorage.setItem('t2k-theme-v2',light?'light':'dark')}catch(error){}
 }
-let savedTheme='dark';
-try{savedTheme=localStorage.getItem('t2k-theme')||'dark'}catch(error){}
+let savedTheme='light';
+try{savedTheme=localStorage.getItem('t2k-theme-v2')||'light'}catch(error){}
 setTheme(savedTheme);
 if(themeSelect)themeSelect.onchange=e=>setTheme(e.target.value);
 if(themeToggle)themeToggle.onclick=()=>setTheme(document.body.classList.contains('light')?'dark':'light');
