@@ -492,13 +492,40 @@ const copy={
 "ABOUT US":["ABOUT US","අප ගැන"],"CONTACT US":["CONTACT US","අප අමතන්න"],"Chat with us or send a comment by email.":["Chat with us or send a comment by email.","අප සමඟ chat කරන්න හෝ email මඟින් අදහසක් එවන්න."],"WHATSAPP SUPPORT":["WHATSAPP SUPPORT","WHATSAPP සහාය"],"SEND A COMMENT":["SEND A COMMENT","අදහසක් එවන්න"],"Name":["Name","නම"],"Email (optional)":["Email (optional)","Email (අත්‍යවශ්‍ය නොවේ)"],"Comment":["Comment","අදහස"],"STORE SETTINGS":["STORE SETTINGS","වෙළඳසැලේ සැකසුම්"],"LANGUAGE":["LANGUAGE","භාෂාව"],"Choose your preferred language.":["Choose your preferred language.","ඔබ කැමති භාෂාව තෝරන්න."],"APPEARANCE":["APPEARANCE","පෙනුම"],"Dark mode is the default theme.":["Dark mode is the default theme.","Dark mode පෙරනිමි theme එකයි."],"Dark Mode":["Dark Mode","අඳුරු මාදිලිය"],"Light Mode":["Light Mode","ආලෝක මාදිලිය"]
 };
 function applyLanguage(lang){
+ const targetIndex=lang==='si'?1:0;
  document.documentElement.lang=lang;
- document.querySelectorAll('#links a').forEach(a=>{let key=a.textContent.trim();if(copy[key])a.textContent=copy[key][lang==='si'?1:0]});
- document.querySelectorAll('.heading,.panel,.opt,.settings').forEach(root=>{
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  nodes.forEach(n=>{let k=n.nodeValue.trim();if(copy[k])n.nodeValue=n.nodeValue.replace(k,copy[k][lang==='si'?1:0])});
+ function translateTextNode(node){
+  const current=node.nodeValue;
+  const trimmed=current.trim();
+  if(!trimmed)return;
+  for(const pair of Object.values(copy)){
+   if(trimmed===pair[0]||trimmed===pair[1]){
+    const leading=current.match(/^\\s*/)?.[0]||'';
+    const trailing=current.match(/\\s*$/)?.[0]||'';
+    node.nodeValue=leading+pair[targetIndex]+trailing;
+    return;
+   }
+  }
+ }
+ document.querySelectorAll('#links a').forEach(a=>{
+  const current=a.textContent.trim();
+  for(const pair of Object.values(copy)){
+   if(current===pair[0]||current===pair[1]){
+    a.textContent=pair[targetIndex];
+    break;
+   }
+  }
  });
- document.querySelectorAll('[data-en]').forEach(x=>x.textContent=lang==='si'?x.dataset.si:x.dataset.en);
+ document.querySelectorAll('.heading,.panel,.opt,.settings').forEach(root=>{
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(translateTextNode);
+ });
+ document.querySelectorAll('[data-en]').forEach(x=>{
+  const translated=lang==='si'?x.dataset.si:x.dataset.en;
+  if(translated!==undefined)x.textContent=translated;
+ });
 }
 document.getElementById('language').onchange=e=>applyLanguage(e.target.value);
 const themeSelect=document.getElementById('theme');
