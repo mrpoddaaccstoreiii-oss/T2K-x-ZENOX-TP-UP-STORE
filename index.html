@@ -653,4 +653,36 @@ document.getElementById('year').textContent=new Date().getFullYear();
  resize();raf=requestAnimationFrame(draw);
 })();
 </script>
+
+<script>
+/* Six-image hero banner rotation */
+(function(){
+  const hero=document.querySelector('.hero');
+  if(!hero)return;
+  const banners=[
+    'images/banner-1.png',
+    'images/banner-2.png',
+    'images/banner-3.png',
+    'images/banner-4.png',
+    'images/banner-5.png',
+    'images/banner-6.png'
+  ];
+  banners.forEach(src=>{const img=new Image();img.src=src;});
+  let current=0;
+  function showBanner(){
+    const light=document.body.classList.contains('light');
+    const overlay=light
+      ? 'linear-gradient(90deg,rgba(234,246,249,.95),rgba(234,246,249,.83) 58%,rgba(234,246,249,.45))'
+      : 'linear-gradient(90deg,rgba(2,7,15,.96),rgba(2,7,15,.79) 58%,rgba(2,7,15,.35))';
+    hero.style.backgroundImage=overlay+',url("'+banners[current]+'")';
+    hero.style.backgroundPosition='center';
+    hero.style.backgroundSize='cover';
+    current=(current+1)%banners.length;
+  }
+  showBanner();
+  window.setInterval(showBanner,6000);
+  new MutationObserver(showBanner).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 </body></html>
